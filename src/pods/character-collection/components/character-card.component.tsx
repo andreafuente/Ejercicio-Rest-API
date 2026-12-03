@@ -9,43 +9,50 @@ import Avatar from '@mui/material/Avatar';
 import IconButton from '@mui/material/IconButton';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { HotelEntityVm } from '../hotel-collection.vm';
-import * as classes from './hotel-card.styles';
+import { Character} from '../character-collection.vm';
+import * as classes from './character-card.styles';
 
 interface Props {
-  hotel: HotelEntityVm;
-  onEdit: (id: string) => void;
-  onDelete: (id: string) => void;
+  characters: Character;
+  onEdit: (id: number) => void;
 }
 
-export const HotelCard: React.FunctionComponent<Props> = (props) => {
-  const { hotel, onEdit, onDelete } = props;
+export const CharactersCard: React.FunctionComponent<Props> = (props) => {
+  const { characters, onEdit, } = props;
 
   return (
     <Card>
       <CardHeader
-        avatar={<Avatar aria-label="Hotel">{hotel.rating}</Avatar>}
-        title={hotel.name}
-        subheader={hotel.address}
+        avatar={<Avatar aria-label="Characters">{characters.status}</Avatar>}
+        title={characters.name}
+        subheader={characters.species}
       />
       <CardContent>
         <div className={classes.content}>
           <CardMedia
-            image={hotel.picture}
-            title={hotel.name}
+            image={characters.image}
+            title={characters.name}
             style={{ height: 0, paddingTop: '56.25%' }}
           />
           <Typography variant="subtitle1" gutterBottom>
-            {hotel.description}
+            {characters.gender}
           </Typography>
         </div>
       </CardContent>
       <CardActions>
-        <IconButton onClick={() => onEdit(hotel.id)}>
-          <EditIcon />
-        </IconButton>
-        <IconButton onClick={() => onDelete(hotel.id)}>
-          <DeleteIcon />
+        <IconButton onClick={() => onEdit(characters.id)} sx={{
+    backgroundColor: '#1976d2',
+    color: '#ffffff',
+    borderRadius: '8px',
+    textTransform: 'none',
+    fontSize: '16px',
+    fontWeight: 600,
+    padding: '8px 20px',
+    '&:hover': {
+      backgroundColor: '#125699',
+    },
+  }}>
+          <EditIcon  /> View details
         </IconButton>
       </CardActions>
     </Card>
