@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { linkRoutes } from '#core/router';
-import { getCharacter } from './api';
+import { getCharacter, saveCharacter } from './api';
 import { Character } from './character.vm';
 import { mapCharacterFromApiToVm } from './character.mappers';
 import { CharacterComponent } from './character.component';
@@ -9,6 +9,9 @@ import { CharacterComponent } from './character.component';
 export const CharacterContainer = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const [saving, setSaving] = React.useState(false);
+  const [success, setSuccess] = React.useState<string | null>(null);
+  const [saveError, setSaveError] = React.useState<string | null>(null);
 
   const [character, setCharacter] =
     React.useState<Character | null>(null);
@@ -24,6 +27,8 @@ export const CharacterContainer = () => {
     }
   }, [id]);
 
+
+  
   const loadCharacter = async (id: string) => {
     setLoading(true);
     setError(null);
@@ -42,6 +47,26 @@ export const CharacterContainer = () => {
   const handleBack = () => {
     navigate(linkRoutes.characterCollection);
   };
+  
+  const handleChange = (bestSentence: string) => {
+    setCharacter((prev) => prev ? { ...prev, bestSentence } : prev);
+  };
+
+  const handleSave = async () => {
+    if (character) {
+      setSaving(true);
+      try {
+        await saveCharacter(character.id, { bestSentence: character.bestSentence });
+        setSuccess('Personaje guardado con éxito.');
+        setSaveError(null);
+      } catch {
+        setSaveError('No se ha podido guardar el personaje.');
+        setSuccess(null);
+      } finally {
+        setSaving(false);
+      }
+    }
+  };
 
   return (
     <CharacterComponent
@@ -49,6 +74,11 @@ export const CharacterContainer = () => {
       loading={loading}
       error={error}
       onBack={handleBack}
+      onChange={handleChange}
+      onSave={handleSave}
+      saving={saving}
+      success={success}
+      saveError={saveError}
     />
   );
 };

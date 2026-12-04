@@ -9,6 +9,7 @@ export interface Character {
   location: string;
   image: string;
   episode: string[];
+  bestSentence?: string;
 }
 
 export const createEmptyCharacter = (): Character => ({
@@ -22,4 +23,5 @@ export const createEmptyCharacter = (): Character => ({
   location: '',
   image: '',
   episode: [],
+  bestSentence: '',
 });

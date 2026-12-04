@@ -14,4 +14,5 @@ export const mapCharacterFromApiToVm = (
   location: character.location.name,
   image: character.image,
   episode: character.episode,
+  bestSentence: character.bestSentence ?? '',
 });

@@ -10,9 +10,9 @@ export interface Character {
 export interface CharacterCollectionResponse {
   info: {
     count: number;
-    pages: number;
-    next: string | null;
-    prev: string | null;
+    pages?: number;
+    next?: string | null;
+    prev?: string | null;
   };
   results: Character[];
 }
