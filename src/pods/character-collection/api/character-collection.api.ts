@@ -7,8 +7,20 @@ import {
 
 const url = `${API_URL}/character`;
 
-export const getCharacterCollection = async (): Promise<Character[]> => {
-  const { data } = await axios.get<CharacterCollectionResponse>(url);
+export const getCharacterCollection = async (
+  page: number = 1,
+  name: string = ''
+): Promise<CharacterCollectionResponse> => {
+  const { data } = await axios.get<CharacterCollectionResponse>(
+    `${API_URL}/character`,
+    {
+      params: {
+        page,
+        name,
+      },
+    }
+  );
 
-  return data.results;
+  return data;
 };
+

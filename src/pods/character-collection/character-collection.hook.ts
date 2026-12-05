@@ -1,50 +1,78 @@
-import * as React from 'react';
-import {  Character } from './character-collection.vm';
+import React from 'react';
 import { getCharacterCollection } from './api';
-import {
-  mapCharacterCollectionFromApiToVm,
-} from './character-collection.mapper';
+import { Character } from './character-collection.vm';
+import { mapCharacterCollectionFromApiToVm } from './character-collection.mapper';
 
 export const useCharacterCollection = () => {
-  const [characterCollection, setCharacterCollection] =
-    React.useState<Character[]>([]);
+  const [characterCollection, setCharacterCollection] = React.useState<
+    Character[]
+  >([]);
 
   const [loading, setLoading] = React.useState(false);
 
   const [error, setError] = React.useState<string | null>(null);
 
-  const loadCharacterCollection = async () => {
-  setLoading(true);
-  setError(null);
+  const [page, setPage] = React.useState(1);
 
-  console.log('1. Iniciando petición');
+  const [totalPages, setTotalPages] = React.useState(1);
 
-  try {
-    const result = await getCharacterCollection();
+  const [search, setSearch] = React.useState('');
 
-    console.log('2. Respuesta de la API:', result);
+  const [submittedSearch, setSubmittedSearch] = React.useState('');
 
-    const characters = mapCharacterCollectionFromApiToVm(result);
 
-    console.log('3. Personajes transformados:', characters);
+  const handleSearch = (value: string) => {
+    setSearch(value);
+  };
 
-    setCharacterCollection(characters);
+  const handleSubmitSearch = () => {
+    setSubmittedSearch(search);
+    setPage(1);
+  };
 
-  } catch (error) {
-    console.error('4. Error:', error);
+  React.useEffect(() => {
+    let active = true;
 
-    setError('No se han podido cargar los personajes.');
+    const loadCharacterCollection = async () => {
+      setLoading(true);
+      setError(null);
 
-  } finally {
-    console.log('5. Finalizando carga');
+      try {
+        const data = await getCharacterCollection(page, submittedSearch);
 
-    setLoading(false);
-  }
-};
+        const characters = mapCharacterCollectionFromApiToVm(data.results);
+
+        if (active) {
+          setCharacterCollection(characters);
+          setTotalPages(data.info.pages);
+        }
+      } catch (error) {
+        if (active) {
+          setError('No se han podido cargar los personajes.');
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadCharacterCollection();
+
+    return () => {
+      active = false;
+    };
+  }, [page, submittedSearch]);
+
   return {
     characterCollection,
-    loadCharacterCollection,
     loading,
     error,
+    page,
+    totalPages,
+    setPage,
+    search,
+    handleSearch,
+    handleSubmitSearch,
   };
 };

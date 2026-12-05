@@ -12,14 +12,14 @@ export const CharacterContainer = () => {
   const [saving, setSaving] = React.useState(false);
   const [success, setSuccess] = React.useState<string | null>(null);
   const [saveError, setSaveError] = React.useState<string | null>(null);
+  const [page, setPage] = React.useState(1);
+  const [totalPages, setTotalPages] = React.useState(1);
 
-  const [character, setCharacter] =
-    React.useState<Character | null>(null);
+  const [character, setCharacter] = React.useState<Character | null>(null);
 
   const [loading, setLoading] = React.useState(true);
 
-  const [error, setError] =
-    React.useState<string | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     if (id) {
@@ -27,8 +27,6 @@ export const CharacterContainer = () => {
     }
   }, [id]);
 
-
-  
   const loadCharacter = async (id: string) => {
     setLoading(true);
     setError(null);
@@ -47,16 +45,18 @@ export const CharacterContainer = () => {
   const handleBack = () => {
     navigate(linkRoutes.characterCollection);
   };
-  
+
   const handleChange = (bestSentence: string) => {
-    setCharacter((prev) => prev ? { ...prev, bestSentence } : prev);
+    setCharacter((prev) => (prev ? { ...prev, bestSentence } : prev));
   };
 
   const handleSave = async () => {
     if (character) {
       setSaving(true);
       try {
-        await saveCharacter(character.id, { bestSentence: character.bestSentence });
+        await saveCharacter(character.id, {
+          bestSentence: character.bestSentence,
+        });
         setSuccess('Personaje guardado con éxito.');
         setSaveError(null);
       } catch {

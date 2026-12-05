@@ -5,18 +5,20 @@ import { useCharacterCollection } from './character-collection.hook';
 import { CharacterCollectionComponent } from './character-collection.component';
 
 export const CharacterCollectionContainer = () => {
-  const {
-    characterCollection,
-    loadCharacterCollection,
-    loading,
-    error,
-  } = useCharacterCollection();
+const {
+  characterCollection,
+  loading,
+  error,
+  page,
+  totalPages,
+  setPage,
+  search,
+  handleSearch,
+  handleSubmitSearch,
+} = useCharacterCollection();
 
   const navigate = useNavigate();
 
-  React.useEffect(() => {
-    loadCharacterCollection();
-  }, []);
 
   const handleEdit = (id: number) => {
     navigate(linkRoutes.editCharacter(String(id)));
@@ -28,6 +30,13 @@ export const CharacterCollectionContainer = () => {
       onEdit={handleEdit}
       loading={loading}
       error={error}
+      page={page}
+      totalPages={totalPages}
+      onPageChange={setPage}
+      search={search}
+      onSearch={handleSearch}
+      onSearchChange={handleSearch}
+      onSubmitSearch={handleSubmitSearch}
     />
   );
 };

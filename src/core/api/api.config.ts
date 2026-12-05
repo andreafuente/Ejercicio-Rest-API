@@ -1,1 +1,1 @@
-export const API_URL = 'http://localhost:3000/api';
+export const API_URL = 'https://rickandmortyapi.com/api'; // Api local: http://localhost:3000/api, Api pública: https://rickandmortyapi.com/api

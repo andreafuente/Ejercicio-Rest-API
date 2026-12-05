@@ -21,25 +21,26 @@ interface Props {
   saving: boolean;
   success: string | null;
   saveError: string | null;
+
 }
 
 export const CharacterComponent: React.FunctionComponent<Props> = (props) => {
-  const { character, loading, error, onBack, onChange, onSave, saving, success, saveError } = props;
+  const { character, loading, error, onBack, onChange, onSave, saving, success, saveError,  } = props;
 
   return (
     <Box>
-      <Button onClick={onBack}>Back to characters</Button>
+      <Button onClick={onBack}>Volver a personajes</Button>
 
-      {loading && <p role="status">Loading character...</p>}
+      {loading && <p role="status">Cargando personaje...</p>}
 
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">Error: {error}</p>}
 
       {!loading && !error && character && (
         <Card sx={{ maxWidth: 600, margin: '2rem auto' }}>
           <CardMedia component="img" image={character.image} alt="" />
 
           <CardContent>
-            <Typography variant="h4" component="h1">
+            <Typography variant="h4" component="h2">
               {character.name}
             </Typography>
 
@@ -47,16 +48,16 @@ export const CharacterComponent: React.FunctionComponent<Props> = (props) => {
 
             <Typography>Species: {character.species}</Typography>
 
-            <Typography>Type: {character.type || 'Not specified'}</Typography>
+            <Typography>Type: {character.type || 'No especificado'}</Typography>
 
-            <Typography>Gender: {character.gender}</Typography>
+            <Typography>Género: {character.gender}</Typography>
 
-            <Typography>Origin: {character.origin}</Typography>
+            <Typography>Origen: {character.origin}</Typography>
 
-            <Typography>Location: {character.location}</Typography>
+            <Typography>Ubicación: {character.location}</Typography>
 
             <Typography>
-              Number of episodes: {character.episode.length}
+              Número de episodios: {character.episode.length}
             </Typography>
             <Box
               component="form"
@@ -67,7 +68,7 @@ export const CharacterComponent: React.FunctionComponent<Props> = (props) => {
               }}
             >
               <TextField
-                label="Best Sentence"
+                label="Mejor frase"
                 value={character.bestSentence || ''}
                 onChange={(e) => onChange(e.target.value)}
                 fullWidth
@@ -79,11 +80,11 @@ export const CharacterComponent: React.FunctionComponent<Props> = (props) => {
                 variant="contained"
                 color="primary"
               >
-                {saving ? 'Saving...' : 'Save'}
+                {saving ? 'Guardando...' : 'Guardar'}
               </Button>
 
               <Box role="status" aria-atomic="true">
-  {saving && <p>Saving changes...</p>}
+  {saving && <p>Guardando cambios...</p>}
 
   {success && (
     <Alert
